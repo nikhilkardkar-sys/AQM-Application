@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#5b16ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>VVPIET Solapur | AQM Android Application</title>
+  <link rel="icon" type="image/png" href="assets/icons/playstore_icon_official_white_512x512.png">
+  <link rel="apple-touch-icon" href="assets/icons/playstore_icon_official_white_512x512.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="android-body">
+
+  <!-- Android Device Shell Container -->
+  <div class="android-app-shell">
+
+    <!-- Android App Bar / Header -->
+    <header class="android-app-bar">
+      <div class="app-bar-left">
+        <div class="college-emblem-wrap">
+          <img src="assets/images/vvpiet_logo_transparent.png" alt="VVPIET Official Logo" class="college-emblem-logo">
+        </div>
+        <div class="app-bar-titles">
+          <span class="app-title-main">VVPIET Solapur</span>
+          <span class="app-title-sub">Computer Science &amp; Engineering &bull; AQM</span>
+        </div>
+      </div>
+      <div class="app-bar-right">
+        <div class="api-status-dot" id="apiDot" title="Backend Server Status"></div>
+        <button type="button" class="about-btn" id="openAboutBtn" title="Project Information & Credits">About</button>
+        <button type="button" class="app-signout-btn" id="appSignOutBtn" style="display:none;" title="Sign Out">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable App Content -->
+    <main class="android-content-area" id="mainScrollArea">
+
+      <!-- ==================== 1. WELCOME & LOGIN VIEW ==================== -->
+      <section class="app-view active" id="viewWelcomeLogin">
+        
+        <!-- Welcome Interface with College Background from uploaded photo -->
+        <div class="welcome-hero-banner">
+          <div class="hero-image-overlay"></div>
+          <div class="welcome-corner-logo-wrap">
+            <img src="assets/images/vvpiet_logo_transparent.png" alt="VVPIET College Logo" class="welcome-corner-logo">
+          </div>
+          <div class="welcome-badge">Department of Computer Science &amp; Engineering</div>
+          <h1 class="welcome-heading">Welcome to VVPIET</h1>
+          <p class="welcome-tagline">Academic Quality Monitoring &amp; Governance System</p>
+          <span class="accredited-tag">Approved by AICTE &bull; Affiliated to DBATU, Solapur University</span>
+        </div>
+
+        <!-- Android Login / Student Access Card -->
+        <div class="login-bottom-card">
+          
+          <div class="login-card-header">
+            <div class="login-header-logo-row">
+              <img src="assets/images/vvpiet_logo_transparent.png" alt="VVPIET Logo" class="login-card-corner-logo">
+              <div>
+                <h2>Portal Access</h2>
+                <p>Department of Computer Science &amp; Engineering</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 'Who Is Logining?' Role Selector Box -->
+          <div class="role-selector-card">
+            <label for="whoIsLoggingSelect" class="selector-label">
+              Who Is Logining?
+            </label>
+            <select id="whoIsLoggingSelect" class="android-select role-dropdown">
+              <option value="AQM_DEAN" selected>AQM Dean</option>
+              <option value="PRINCIPAL">Principal</option>
+              <option value="HOD">Head Of Department (HOD)</option>
+              <option value="FACULTY">Faculty</option>
+              <option value="STUDENT">Student (Query &amp; Feedback)</option>
+            </select>
+          </div>
+
+          <!-- A. Staff / Leadership Login Form (Dean, Principal, HOD, Faculty) -->
+          <form id="staffLoginForm" class="login-form-box">
+            <div class="android-field">
+              <label for="staffLoginId">Login ID or Official Email</label>
+              <div class="android-input-wrap">
+                <input type="text" id="staffLoginId" placeholder="e.g. dean.aqm" required autocomplete="username">
+              </div>
+              <small class="field-error-text" id="staffLoginIdError"></small>
+            </div>
+
+            <div class="android-field">
+              <label for="staffPassword">Password</label>
+              <div class="android-input-wrap">
+                <input type="password" id="staffPassword" placeholder="Enter your password" required autocomplete="current-password">
+                <button type="button" class="eye-toggle-btn" id="toggleStaffPass" title="Toggle password visibility">Show</button>
+              </div>
+              <small class="field-error-text" id="staffPasswordError"></small>
+            </div>
+
+            <div class="login-options-row">
+              <label class="android-checkbox-wrap">
+                <input type="checkbox" id="rememberStaffMe">
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="text-link-btn" id="staffForgotLink">Forgot Password?</button>
+            </div>
+
+            <button type="submit" class="android-primary-btn" id="staffLoginSubmitBtn">
+              Sign In to Portal
+            </button>
+            <p class="login-status-msg" id="staffLoginMsg" role="status"></p>
+
+            <div class="request-access-footer">
+              <span>New faculty or department staff?</span>
+              <button type="button" class="link-btn-bold" id="openRequestModalBtn">Request an Account</button>
+            </div>
+          </form>
+
+          <!-- B. Dedicated Student Query / Problem Form (NO ID & Password Needed) -->
+          <div id="studentFormBox" class="student-form-box" style="display:none;">
+            <div class="student-welcome-note">
+              <div class="note-text">
+                <strong>Direct Student Query &amp; Feedback Channel</strong>
+                <span>Students do not need Login ID or Password. Fill in your 14-digit PRN and semester details to submit directly to the <strong>AQM Dean &amp; Principal</strong>.</span>
+              </div>
+            </div>
+
+            <form id="studentQueryForm" novalidate>
+              <div class="android-field">
+                <label for="studentPrn">PRN Number (Must be exactly 14 digits) *</label>
+                <div class="android-input-wrap">
+                  <input type="text" id="studentPrn" maxlength="14" placeholder="Enter 14-digit PRN (e.g. 20240123456789)" required pattern="\d{14}">
+                </div>
+                <small class="prn-hint" id="prnCounterHint">0 of 14 digits entered</small>
+                <small class="field-error-text" id="studentPrnError"></small>
+              </div>
+
+              <div class="form-row-2">
+                <div class="android-field">
+                  <label for="studentDept">Department *</label>
+                  <select id="studentDept" class="android-select" required>
+                    <option value="1" selected>Computer Science &amp; Engineering (CSE)</option>
+                  </select>
+                </div>
+
+                <div class="android-field">
+                  <label for="studentYear">Year *</label>
+                  <select id="studentYear" class="android-select" required>
+                    <option value="First Year">First Year</option>
+                    <option value="Second Year">Second Year</option>
+                    <option value="Third Year" selected>Third Year</option>
+                    <option value="Final Year">Final Year</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="android-field">
+                  <label for="studentSemester">Semester (1 to 8) *</label>
+                  <select id="studentSemester" class="android-select" required>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5" selected>Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                  </select>
+                </div>
+
+                <div class="android-field">
+                  <label for="studentCategory">Category *</label>
+                  <select id="studentCategory" class="android-select">
+                    <option value="Academic">Academic &amp; Syllabus</option>
+                    <option value="Laboratory">Laboratory &amp; Practicals</option>
+                    <option value="Infrastructure">Infrastructure &amp; Classrooms</option>
+                    <option value="Examination">Examination &amp; Continuous Evaluation</option>
+                    <option value="General Feedback">General Department Feedback</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="android-field">
+                <label for="studentName">Student Full Name (Optional)</label>
+                <div class="android-input-wrap">
+                  <input type="text" id="studentName" placeholder="Enter your full name (or leave anonymous)">
+                </div>
+              </div>
+
+              <div class="android-field">
+                <label for="studentSubject">Query Title *</label>
+                <div class="android-input-wrap">
+                  <input type="text" id="studentSubject" placeholder="e.g. Lab 3 compiler setup or OBE notes inquiry" required>
+                </div>
+              </div>
+
+              <div class="android-field">
+                <label for="studentDescription">Detailed Problem or Feedback Description *</label>
+                <textarea id="studentDescription" rows="4" class="android-textarea" placeholder="Describe the issue or feedback clearly so AQM Dean &amp; Principal can resolve it" required></textarea>
+              </div>
+
+              <button type="submit" class="android-primary-btn" id="submitStudentQueryBtn">
+                Submit Query to AQM Dean &amp; Principal
+              </button>
+              <p class="login-status-msg" id="studentQueryStatusMsg" role="status"></p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 2. STAFF / LEADERSHIP PORTAL ==================== -->
+      <section class="app-view" id="viewPortal">
+
+        <!-- User Profile Banner Bar -->
+        <div class="portal-user-banner">
+          <div class="user-avatar-wrap" id="portalUserAvatarWrap">
+            <img src="assets/staff/staff_1.jpg" alt="Profile" class="user-banner-photo" id="bannerAvatarImg">
+            <div class="initials-avatar" id="bannerAvatarInitials" style="display:none;">AD</div>
+          </div>
+          <div class="user-banner-info">
+            <div class="user-banner-row">
+              <h2 id="bannerUserName">Dr. Dean AQM</h2>
+              <span class="role-pill-badge" id="bannerUserRole">AQM DEAN</span>
+            </div>
+            <span class="user-banner-desig" id="bannerUserDesig">Dean (Academic Quality Monitoring)</span>
+            <span class="user-banner-dept" id="bannerUserDept">Computer Science &amp; Engineering</span>
+          </div>
+        </div>
+
+        <!-- Android Sub-Navigation Tabs (Role-Based) -->
+        <div class="portal-tabs-nav" id="portalTabsNav">
+          <!-- Populated dynamically based on role -->
+        </div>
+
+        <!-- Portal Tab 1: 👥 Staff Directory -->
+        <div class="portal-subtab" id="subtabStaff">
+          <div class="subtab-header-row">
+            <div>
+              <h3>College Faculty &amp; Staff</h3>
+              <p>Official faculty profiles, qualifications, and department allocations</p>
+            </div>
+            <div class="tab-view-toggle">
+              <button type="button" class="action-outline-btn dean-only-pdf-btn" id="staffTabDownloadPdfBtn" style="display:none;" title="Download Master Credentials PDF">Download Credentials PDF</button>
+              <button class="view-pill-btn active" id="btnStaffCards">Cards</button>
+              <button class="view-pill-btn" id="btnStaffTable">Table</button>
+            </div>
+          </div>
+
+          <!-- Staff Search & Role Filters -->
+          <div class="search-filter-card">
+            <div class="search-box">
+              <input type="text" id="staffDirectorySearch" placeholder="Search by name, qualification, designation...">
+              <button class="clear-btn" id="clearStaffDirectorySearch">&times;</button>
+            </div>
+            <div class="filter-chips-row">
+              <button class="chip-filter active" data-filter="all">All (<span id="staffCountBadge">20</span>)</button>
+              <button class="chip-filter" data-filter="PRINCIPAL">Principal</button>
+              <button class="chip-filter" data-filter="HOD">H.O.D.</button>
+              <button class="chip-filter" data-filter="Assistant Professor">Asst. Professor</button>
+              <button class="chip-filter" data-filter="Lab Assistant">Lab Assistant</button>
+            </div>
+          </div>
+
+          <!-- Staff Cards Grid View -->
+          <div class="staff-cards-grid" id="staffCardsContainer">
+            <!-- Dynamic staff cards -->
+          </div>
+
+          <!-- Staff Official Table View -->
+          <div class="staff-table-wrapper" id="staffTableWrapper" style="display:none;">
+            <table class="android-data-table">
+              <thead>
+                <tr>
+                  <th>Sr.</th>
+                  <th>Faculty Name</th>
+                  <th>Photo</th>
+                  <th>Qualification</th>
+                  <th>Designation</th>
+                  <th>Dept</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBodyRows">
+                <!-- Dynamic staff rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 2: My Checklist (Faculty & HOD Only - Exact 21 Points from image) -->
+        <div class="portal-subtab" id="subtabChecklist" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>My Checklist (21 Academic Particulars)</h3>
+              <p>Upload files &amp; verify points from official AQM Academic Particulars index</p>
+            </div>
+            <div class="tab-view-toggle">
+              <button type="button" class="view-pill-btn active" id="btnChecklistCards">Cards</button>
+              <button type="button" class="view-pill-btn" id="btnChecklistTable">Table</button>
+            </div>
+          </div>
+
+          <!-- Subject Selector & Progress Card -->
+          <div class="checklist-control-card">
+            <div class="subject-picker-row">
+              <label for="chkSubjectPicker">Select Subject &amp; Class:</label>
+              <select id="chkSubjectPicker" class="android-select">
+                <option value="">Loading assigned subjects...</option>
+              </select>
+            </div>
+            <div class="progress-bar-card">
+              <div class="progress-labels">
+                <span>Completed: <strong id="checklistDoneCount">0 of 21</strong></span>
+                <span id="checklistPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="checklistProgressFill" style="width:0%;"></div>
+              </div>
+            </div>
+            <div class="checklist-bulk-actions">
+              <button type="button" class="android-primary-btn small-btn" id="btnSaveAllChecklist">Save All 21 Particulars</button>
+              <span class="bulk-hint">Fill Sr. 1 to 21 and save individually or all at once.</span>
+            </div>
+          </div>
+
+          <!-- 21 Points Checklist Container (Cards Mode by default for Android mobile, toggleable to Table) -->
+          <div class="checklist-table-box card-mode" id="checklistTableBox">
+            <table class="android-data-table checklist-table" id="checklistTable">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">Sr.</th>
+                  <th>Academics Particulars</th>
+                  <th style="width: 140px;">Completed or Available?</th>
+                  <th>Faculty Remark</th>
+                  <th style="width: 180px;">Proof Document</th>
+                  <th style="width: 130px;">Status</th>
+                  <th style="width: 90px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="checklistItemsBody">
+                <!-- 21 items populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 3: 🛡️ Document Verification (AQM Dean & Principal Only) -->
+        <div class="portal-subtab" id="subtabVerification" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>Document Verification Queue</h3>
+              <p>All faculty &amp; HOD submissions arrive here for <strong>AQM Dean &amp; Principal</strong> to Accept, Make Correction, or Reject</p>
+            </div>
+            <div class="status-filter-select">
+              <select id="verifyStatusFilter" class="android-select">
+                <option value="">All Statuses</option>
+                <option value="PENDING" selected>Pending Review Only</option>
+                <option value="CORRECTION">Correction Requested</option>
+                <option value="VERIFIED">Accepted &amp; Verified</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive-card">
+            <table class="android-data-table">
+              <thead>
+                <tr>
+                  <th>Faculty Submitter</th>
+                  <th>Subject</th>
+                  <th>Particular Requirement</th>
+                  <th>Faculty Remark</th>
+                  <th>Proof File</th>
+                  <th>Status</th>
+                  <th>Review Decision</th>
+                </tr>
+              </thead>
+              <tbody id="verificationQueueBody">
+                <!-- Submissions queue -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 4: 💬 Students Complaints (AQM Dean & Principal Only) -->
+        <div class="portal-subtab" id="subtabStudentComplaints" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>Students Complaints &amp; Direct Feedback</h3>
+              <p>Direct issues, laboratory feedback, and college problems submitted by students with 14-digit PRN</p>
+            </div>
+            <button class="small-refresh-btn" id="refreshStudentComplaintsBtn">Refresh</button>
+          </div>
+
+          <div class="table-responsive-card">
+            <table class="android-data-table">
+              <thead>
+                <tr>
+                  <th>PRN (14 Digits)</th>
+                  <th>Student &amp; Dept</th>
+                  <th>Year &amp; Sem</th>
+                  <th>Category</th>
+                  <th>Problem Title</th>
+                  <th>Detailed Description</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentComplaintsBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 5: 📑 Student Reports (Submitted by Faculty & HOD to Dean & Principal) -->
+        <div class="portal-subtab" id="subtabStudentReports" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>Student Reports (Faculty &amp; HOD Submissions)</h3>
+              <p>Student Grievances and Academic Concerns submitted by <strong>Faculty and HOD</strong> to AQM Dean &amp; Principal</p>
+            </div>
+            <button class="primary-pill-btn" id="btnOpenNewStudentReportModal" style="display:none;">+ Submit Student Grievance</button>
+          </div>
+
+          <div class="table-responsive-card">
+            <table class="android-data-table">
+              <thead>
+                <tr>
+                  <th>Submitted By (Profile)</th>
+                  <th>Class &amp; Year</th>
+                  <th>Student Name &amp; PRN</th>
+                  <th>Grievance Title</th>
+                  <th>Detailed Report</th>
+                  <th>Date</th>
+                  <th>Status &amp; Action Taken</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="studentReportsTableBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 6: 📥 Account Requests & Administration (AQM Dean Only) -->
+        <div class="portal-subtab" id="subtabAccountRequests" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>Account Requests &amp; Faculty Generation</h3>
+              <p>Only <strong>AQM Dean</strong> has authority to verify requested accounts and generate new faculty credentials</p>
+            </div>
+            <button class="small-refresh-btn" id="refreshAccountRequestsBtn">Refresh</button>
+          </div>
+
+          <!-- Pending Requests Table -->
+          <div class="admin-card-box">
+            <h4>Requested Accounts Verification</h4>
+            <div class="table-responsive-card">
+              <table class="android-data-table">
+                <thead>
+                  <tr>
+                    <th>Applicant Name</th>
+                    <th>Official Email</th>
+                    <th>Designation &amp; Dept</th>
+                    <th>Qualification</th>
+                    <th>Reason for Access</th>
+                    <th>Status</th>
+                    <th>Dean Action</th>
+                  </tr>
+                </thead>
+                <tbody id="accountRequestsBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Staff Name Correction Requests (AQM Dean Authority) -->
+          <div class="admin-card-box" style="margin-top:20px;">
+            <h4>Staff Name Correction Requests</h4>
+            <div class="table-responsive-card">
+              <table class="android-data-table">
+                <thead>
+                  <tr>
+                    <th>Staff Member</th>
+                    <th>Role</th>
+                    <th>Current Name</th>
+                    <th>Requested Name</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Dean Action</th>
+                  </tr>
+                </thead>
+                <tbody id="nameChangeRequestsBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Generate New Faculty Account Form (No forced default photo!) -->
+          <div class="admin-card-box" style="margin-top:20px;">
+            <h4>Generate New Faculty Account</h4>
+            <p class="card-sub-hint">Generate official Login ID &amp; Password for Department of Computer Science &amp; Engineering. Profile photo is optional (no default photo forced).</p>
+            <form id="generateFacultyForm">
+              <div class="form-row-3">
+                <div class="android-field">
+                  <label for="genFirstName">First Name *</label>
+                  <input type="text" id="genFirstName" class="android-input" placeholder="e.g. Ramesh" required>
+                </div>
+                <div class="android-field">
+                  <label for="genLastName">Last Name *</label>
+                  <input type="text" id="genLastName" class="android-input" placeholder="e.g. Shinde" required>
+                </div>
+                <div class="android-field">
+                  <label for="genRole">Role *</label>
+                  <select id="genRole" class="android-select" required>
+                    <option value="FACULTY" selected>Faculty</option>
+                    <option value="HOD">Head Of Department (HOD)</option>
+                    <option value="PRINCIPAL">Principal</option>
+                    <option value="AQM_DEAN">AQM Dean</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="android-field">
+                  <label for="genDept">Department *</label>
+                  <select id="genDept" class="android-select">
+                    <option value="1" selected>Computer Science &amp; Engineering (CSE)</option>
+                  </select>
+                </div>
+                <div class="android-field">
+                  <label for="genDesignation">Designation</label>
+                  <input type="text" id="genDesignation" class="android-input" placeholder="e.g. Assistant Professor">
+                </div>
+                <div class="android-field">
+                  <label for="genQualification">Qualification</label>
+                  <input type="text" id="genQualification" class="android-input" placeholder="e.g. M.Tech(CSE), PhD Pursuing">
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="android-field">
+                  <label for="genEmpId">Employee ID</label>
+                  <input type="text" id="genEmpId" class="android-input" placeholder="e.g. VVP-CSE-018">
+                </div>
+                <div class="android-field">
+                  <label for="genEmail">Official Email</label>
+                  <input type="email" id="genEmail" class="android-input" placeholder="faculty@vvpengineering.org">
+                </div>
+                <div class="android-field">
+                  <label for="genPhotoFile">Profile Photo (Optional - No Default Forced)</label>
+                  <input type="file" id="genPhotoFile" accept="image/*" class="android-file-input">
+                </div>
+              </div>
+
+              <button type="submit" class="android-primary-btn" id="submitGenFacultyBtn">Generate Account Credentials</button>
+              <p id="genFacultyFeedbackMsg" class="login-status-msg"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Portal Tab 7: 📊 Quality Progress Matrix (Dean & Principal) -->
+        <div class="portal-subtab" id="subtabProgressMatrix" style="display:none;">
+          <div class="subtab-header-row">
+            <div>
+              <h3>Institutional Quality Compliance Matrix</h3>
+              <p>Faculty file completion &amp; verification progress across all 21 items</p>
+            </div>
+          </div>
+          <div class="table-responsive-card">
+            <table class="android-data-table">
+              <thead>
+                <tr>
+                  <th>Faculty Member</th>
+                  <th>Department</th>
+                  <th>Role</th>
+                  <th>Expected</th>
+                  <th>Submitted</th>
+                  <th>Accepted</th>
+                  <th>Corrections</th>
+                  <th>Completion %</th>
+                </tr>
+              </thead>
+              <tbody id="progressMatrixBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Portal Tab 8: 👤 My Profile & Photo Upload -->
+        <div class="portal-subtab" id="subtabMyProfile" style="display:none;">
+          <div class="profile-card-container">
+            <div class="profile-header-card">
+              <div class="profile-avatar-large" id="profileLargeAvatarWrap">
+                <img src="assets/staff/staff_1.jpg" alt="Profile" id="profileLargeImg">
+                <div class="profile-initials-large" id="profileLargeInitials" style="display:none;">DK</div>
+              </div>
+              <div class="profile-main-meta">
+                <div class="profile-name-row">
+                  <h2 id="profileFullName">Dr. P.R. Deshmukh</h2>
+                  <button type="button" class="action-btn edit-btn" id="openEditNameModalBtn" title="Request Name Change">Edit Name</button>
+                </div>
+                <div id="pendingNameNotice" class="pending-tag" style="display:none; margin: 4px 0 8px 0; color: #b45309; font-weight: 600; font-size: 0.82rem;">
+                  Name change pending approval by AQM Dean (<span id="pendingNameText"></span>)
+                </div>
+                <span class="profile-desig" id="profileDesignation">H.O.D. &amp; Professor</span>
+                <span class="role-pill-badge" id="profileRoleBadge">HOD</span>
+              </div>
+            </div>
+
+            <!-- Upload Custom Profile Photo -->
+            <div class="profile-section-card">
+              <h4>Update Profile Photo</h4>
+              <p class="card-sub-hint">You have full authority to submit and update your official profile photo.</p>
+              <form id="uploadProfilePhotoForm" class="photo-upload-form">
+                <input type="file" id="profilePhotoFileInput" accept="image/*" class="android-file-input" required>
+                <button type="submit" class="android-primary-btn small-btn">Upload Photo</button>
+              </form>
+              <p id="photoUploadFeedback" class="login-status-msg"></p>
+            </div>
+
+            <!-- Profile Details Matrix -->
+            <div class="profile-details-grid">
+              <div class="detail-cell">
+                <span class="cell-label">Official Email</span>
+                <span class="cell-val" id="profileEmail">deshmukh.pr@vvpengineering.org</span>
+              </div>
+              <div class="detail-cell">
+                <span class="cell-label">Employee ID</span>
+                <span class="cell-val" id="profileEmpId">VVP-CSE-001</span>
+              </div>
+              <div class="detail-cell">
+                <span class="cell-label">Department</span>
+                <span class="cell-val" id="profileDept">Computer Science &amp; Engineering</span>
+              </div>
+              <div class="detail-cell">
+                <span class="cell-label">Qualification</span>
+                <span class="cell-val" id="profileQual">PhD</span>
+              </div>
+              <div class="detail-cell">
+                <span class="cell-label">Phone</span>
+                <span class="cell-val" id="profilePhone">+91 98220 12301</span>
+              </div>
+              <div class="detail-cell">
+                <span class="cell-label">Experience</span>
+                <span class="cell-val" id="profileExp">18+ Years</span>
+              </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="profile-section-card" style="margin-top:20px;">
+              <h4>Change Password</h4>
+              <form id="changePasswordForm">
+                <div class="form-row-2">
+                  <div class="android-field">
+                    <label for="oldPasswordInput">Current Password</label>
+                    <input type="password" id="oldPasswordInput" class="android-input" required>
+                  </div>
+                  <div class="android-field">
+                    <label for="newPasswordInput">New Password (min 6 chars)</label>
+                    <input type="password" id="newPasswordInput" class="android-input" required minlength="6">
+                  </div>
+                </div>
+                <button type="submit" class="android-primary-btn small-btn">Update Password</button>
+                <p id="changePassFeedback" class="login-status-msg"></p>
+              </form>
+            </div>
+
+            <!-- AQM Dean Exclusive: Master Credentials Directory Download -->
+            <div class="profile-section-card dean-only-feature" id="deanCredentialsDownloadCard" style="display:none; margin-top:20px; border: 1.5px solid #2563eb; background: #f0f7ff;">
+              <h4>Official Faculty &amp; Staff Credentials Directory</h4>
+              <p class="card-sub-hint">Confidential master credential registry. Automatically updated from current database records.</p>
+              <button type="button" class="android-primary-btn" id="deanDownloadPdfBtn" style="background:#1e40af;">Download Updated Credentials PDF</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==================== MODALS & DIALOGS ==================== -->
+
+  <!-- 1. 'About' Dialog in the Corner (with required project summary & credits) -->
+  <dialog class="android-modal" id="aboutDialog">
+    <div class="modal-card">
+      <button class="modal-close-icon" type="button" data-close="aboutDialog">×</button>
+      <div class="modal-header-banner">
+        <span class="modal-badge">Project Information</span>
+        <h2>About AQM Application</h2>
+        <span class="modal-sub">V.V.P. Institute of Engineering &amp; Technology, Solapur</span>
+      </div>
+
+      <div class="about-modal-body">
+        <h4>1. Institutional Profile &amp; Department Mission</h4>
+        <p>
+          The <strong>Academic Quality Monitoring (AQM) System</strong> is the official institutional assurance framework developed specifically for the <strong>Department of Computer Science &amp; Engineering</strong> at <strong>V.V.P. Institute of Engineering &amp; Technology (VVPIET), Solapur</strong> (Approved by AICTE, New Delhi, and affiliated to Dr. Babasaheb Ambedkar Technological University, Solapur University).
+        </p>
+        <p>
+          The platform streamlines continuous academic evaluation, curriculum governance, laboratory readiness, and accreditation compliance in accordance with Outcome-Based Education (OBE) and National Board of Accreditation (NBA) guidelines.
+        </p>
+
+        <h4>2. The 21 Academic Compliance Particulars</h4>
+        <p>
+          Every faculty member in Computer Science &amp; Engineering maintains and submits verified documentary evidence across the official 21-point academic index:
+        </p>
+        <ol class="about-numbered-list">
+          <li>Academic Calendar &amp; Department Schedule</li>
+          <li>Syllabus with Course Objectives &amp; Outcomes (COs)</li>
+          <li>Time Table &amp; Workload Distribution</li>
+          <li>Academic Diary with Daily Session Plans</li>
+          <li>Lecture Engagement Register &amp; Content Delivery Tracking</li>
+          <li>University Question Papers Repository</li>
+          <li>Standard Reference &amp; Textbooks Prescribed</li>
+          <li>Question Bank (Theory &amp; Analytical)</li>
+          <li>Question Bank (Objective &amp; MCQs)</li>
+          <li>Student Attendance Records &amp; Defaulter Monitoring</li>
+          <li>Continuous Assessment Records (CIE &amp; TW)</li>
+          <li>Unit Tests: Question Papers, Scheme of Marking &amp; Result Analysis</li>
+          <li>Laboratory Manuals &amp; Practical Assignment Guidelines</li>
+          <li>Tutorials &amp; Homework Problem Sets</li>
+          <li>Subject Notes strictly formatted in OBE Standards</li>
+          <li>Digital Presentations (PPTs) with Audio-Visual Enhancements</li>
+          <li>Beyond-Syllabus &amp; Industry-Relevant Additional Topics Covered</li>
+          <li>Model Answer Sheets with Evaluation Rubrics</li>
+          <li>Expert &amp; Guest Lecture Documentation with Attendance</li>
+          <li>Industrial &amp; Site Visit Logs with Outcome Reports</li>
+          <li>Visual Aids, Software Simulators &amp; Coding Lab Environments</li>
+        </ol>
+
+        <h4>3. Governance Hierarchy &amp; Audit Workflow</h4>
+        <ul>
+          <li><strong>AQM Dean</strong>: Highest authority; oversees institutional quality audits, verifies and approves requested staff accounts, edits faculty allocations, suspends or removes accounts, and executes final reviews on all submissions and student grievances.</li>
+          <li><strong>Principal</strong>: Higher authority than HOD; performs administrative verification of all checklist proofs submitted by HOD and Faculty, issuing decisions (Accept, Correction Requested, or Reject with detailed feedback).</li>
+          <li><strong>Head Of Department (HOD)</strong>: Coordinates department course distribution, maintains lab preparedness, and escalates student grievances directly to Dean and Principal.</li>
+          <li><strong>Faculty Members</strong>: Maintain course files, upload digital compliance proofs for the 21 particulars, and submit student welfare reports.</li>
+          <li><strong>Students</strong>: Submit direct feedback, queries, and laboratory issues using their verified 14-digit PRN without requiring passwords.</li>
+        </ul>
+
+        <h4>4. Direct Student Grievance Channel</h4>
+        <p>
+          Students of Computer Science &amp; Engineering have zero-barrier, direct communication with the AQM Dean and Principal. Submissions require verified 14-digit PRN and semester selection, guaranteeing prompt review and transparent redressal.
+        </p>
+
+        <h4>5. Key Platform Capabilities &amp; Security</h4>
+        <ul>
+          <li><strong>Paperless Course File Audits</strong>: Replaces manual register checking with timestamped documentary uploads, live completion tracking, and transparent verification remarks.</li>
+          <li><strong>Real-Time Compliance Matrix</strong>: Enables AQM Dean, Principal, and HOD to monitor submission percentages, pending verifications, and correction status across the CSE department.</li>
+          <li><strong>Account Governance &amp; Live Credential Directory</strong>: Only the AQM Dean can approve new staff requests, edit or suspend accounts, approve name-correction requests, and download the confidential credentials PDF.</li>
+          <li><strong>Role-Based Access &amp; Upload Protection</strong>: Uses JWT token authentication, strict server-side role enforcement, and validated file uploads to keep institutional records secure.</li>
+        </ul>
+
+        <h4>6. Technology Stack &amp; Project Scope</h4>
+        <ul>
+          <li><strong>Frontend Interface</strong>: Mobile-first responsive HTML5, CSS3, and modular JavaScript designed for Android phones and desktop browsers.</li>
+          <li><strong>Backend &amp; Database</strong>: Python Django REST Framework with JWT authentication, ReportLab live PDF generation, and persistent SQLite storage.</li>
+          <li><strong>Academic Year &amp; Department</strong>: Configured exclusively for the Department of Computer Science &amp; Engineering at VVPIET Solapur (Academic Cycle 2026-27).</li>
+        </ul>
+
+        <!-- Credits section exactly as requested by user -->
+        <div class="credits-box">
+          <h4 class="credits-heading">Project Credits &amp; Development Team</h4>
+          <p class="credits-intro">This project is designed, conceptualized, and presented with credit to:</p>
+          <div class="credits-list">
+            <div class="credit-pill"><strong>Nikhil Karadkar</strong></div>
+            <div class="credit-pill"><strong>Gayatri Yedage</strong></div>
+            <div class="credit-pill"><strong>Shreya Aralimar</strong></div>
+            <div class="credit-pill"><strong>Sanskruti Guled</strong></div>
+            <div class="credit-pill"><strong>Sakshi Mense</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-row">
+        <button type="button" class="android-primary-btn" data-close="aboutDialog">Close Window</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Request an Account Dialog (with profile photo option - no default forced) -->
+  <dialog class="android-modal" id="requestAccountDialog">
+    <form id="requestAccountForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="requestAccountDialog">&times;</button>
+      <h2>Request Portal Access</h2>
+      <p>New CSE faculty or staff member? Submit your request to the AQM Dean for verification.</p>
+
+      <div class="android-field">
+        <label for="reqFullName">Full Name *</label>
+        <input type="text" id="reqFullName" class="android-input" placeholder="e.g. Rajesh Shinde" required>
+      </div>
+
+      <div class="android-field">
+        <label for="reqEmail">Official Email *</label>
+        <input type="email" id="reqEmail" class="android-input" placeholder="e.g. rshinde@vvpengineering.org" required>
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="reqDept">Department *</label>
+          <select id="reqDept" class="android-select">
+            <option value="1" selected>Computer Science &amp; Engineering (CSE)</option>
+          </select>
+        </div>
+        <div class="android-field">
+          <label for="reqDesignation">Designation</label>
+          <input type="text" id="reqDesignation" class="android-input" placeholder="e.g. Assistant Professor">
+        </div>
+      </div>
+
+      <div class="android-field">
+        <label for="reqQualification">Qualification</label>
+        <input type="text" id="reqQualification" class="android-input" placeholder="e.g. M.Tech(CSE), PhD Pursuing">
+      </div>
+
+      <div class="android-field">
+        <label for="reqPhotoFile">Profile Photo (Optional - Submit Your Own Photo)</label>
+        <input type="file" id="reqPhotoFile" accept="image/*" class="android-file-input">
+      </div>
+
+      <div class="android-field">
+        <label for="reqReason">Reason for Access &amp; Subject Allocation *</label>
+        <textarea id="reqReason" rows="2" class="android-textarea" placeholder="Describe your course allocation in Computer Science &amp; Engineering" required></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="submitRequestBtn">Submit to AQM Dean</button>
+      <p id="requestFeedbackMsg" class="login-status-msg"></p>
+    </form>
+  </dialog>
+
+  <!-- 3. Edit Member Details Dialog (AQM Dean Authority) -->
+  <dialog class="android-modal" id="editStaffDialog">
+    <form id="editStaffForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="editStaffDialog">&times;</button>
+      <h2>Edit Member Details</h2>
+      <p>AQM Dean authority to update member credentials, designation, and department details.</p>
+      <input type="hidden" id="editStaffId">
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="editFirstName">First Name *</label>
+          <input type="text" id="editFirstName" class="android-input" required>
+        </div>
+        <div class="android-field">
+          <label for="editLastName">Last Name</label>
+          <input type="text" id="editLastName" class="android-input">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="editRole">Role *</label>
+          <select id="editRole" class="android-select" required>
+            <option value="FACULTY">Faculty</option>
+            <option value="HOD">Head Of Department (HOD)</option>
+            <option value="PRINCIPAL">Principal</option>
+            <option value="AQM_DEAN">AQM Dean</option>
+          </select>
+        </div>
+        <div class="android-field">
+          <label for="editDept">Department</label>
+          <select id="editDept" class="android-select">
+            <option value="1" selected>Computer Science &amp; Engineering (CSE)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="editDesignation">Designation</label>
+          <input type="text" id="editDesignation" class="android-input">
+        </div>
+        <div class="android-field">
+          <label for="editQualification">Qualification</label>
+          <input type="text" id="editQualification" class="android-input">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="editEmail">Email Address</label>
+          <input type="email" id="editEmail" class="android-input">
+        </div>
+        <div class="android-field">
+          <label for="editPhone">Phone Number</label>
+          <input type="text" id="editPhone" class="android-input">
+        </div>
+      </div>
+
+      <div class="android-field">
+        <label for="editEmpId">Employee ID</label>
+        <input type="text" id="editEmpId" class="android-input">
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="saveEditStaffBtn">Save Changes</button>
+      <p id="editStaffFeedbackMsg" class="login-status-msg"></p>
+    </form>
+  </dialog>
+
+  <!-- 4. Document Verification Decision Dialog (AQM Dean & Principal) -->
+  <dialog class="android-modal" id="verifyDecisionDialog">
+    <form id="verifyDecisionForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="verifyDecisionDialog">&times;</button>
+      <h2>Verify Document Submission</h2>
+      <p id="verifyModalItemTitle">Reviewing checklist document submission</p>
+      <input type="hidden" id="verifySubId">
+
+      <div class="android-field">
+        <label for="verifyDecisionSelect">Authority Decision *</label>
+        <select id="verifyDecisionSelect" class="android-select" required>
+          <option value="VERIFIED">Accept &amp; Verify Document</option>
+          <option value="CORRECTION">Make Correction (Return to Submitter)</option>
+          <option value="REJECTED">Reject Document</option>
+        </select>
+      </div>
+
+      <div class="android-field">
+        <label for="verifyDecisionRemark">Review Remarks &amp; Instructions</label>
+        <textarea id="verifyDecisionRemark" rows="3" class="android-textarea" placeholder="Add specific feedback or corrections required"></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="saveVerifyDecisionBtn">Submit Decision</button>
+    </form>
+  </dialog>
+
+  <!-- 5. Forgot Password Dialog -->
+  <dialog class="android-modal" id="forgotPasswordDialog">
+    <form id="forgotPasswordForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="forgotPasswordDialog">&times;</button>
+      <h2>Reset Password Request</h2>
+      <p>Enter your Login ID or registered college email address to submit a password reset request to the AQM Dean.</p>
+
+      <div class="android-field">
+        <label for="forgotLoginIdInput">Login ID or Registered Official Email *</label>
+        <input type="text" id="forgotLoginIdInput" class="android-input" placeholder="e.g. katkar.md or katkar.md@vvpengineering.org" required>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="submitForgotBtn">Submit Reset Request</button>
+      <p id="forgotPasswordFeedback" class="login-status-msg"></p>
+    </form>
+  </dialog>
+
+  <!-- 6. Request Name Change Dialog (Available to All Logged In Accounts) -->
+  <dialog class="android-modal" id="editNameRequestDialog">
+    <form id="editNameRequestForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="editNameRequestDialog">&times;</button>
+      <h2>Request Name Correction</h2>
+      <p>Submit your updated name. The change will be reviewed and approved by the <strong>AQM Dean</strong>.</p>
+
+      <div class="android-field">
+        <label>Current Name on Record</label>
+        <input type="text" id="reqCurrentNameDisplay" class="android-input" readonly disabled style="background:#f1f5f9; cursor:not-allowed;">
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="reqNewFirstName">Requested First Name *</label>
+          <input type="text" id="reqNewFirstName" class="android-input" placeholder="e.g. Sanjay" required>
+        </div>
+        <div class="android-field">
+          <label for="reqNewLastName">Requested Last Name</label>
+          <input type="text" id="reqNewLastName" class="android-input" placeholder="e.g. Kulkarni">
+        </div>
+      </div>
+
+      <div class="android-field">
+        <label for="reqNameChangeReason">Reason for Name Correction</label>
+        <textarea id="reqNameChangeReason" rows="2" class="android-textarea" placeholder="e.g. Correction of spelling as per Aadhaar / Official records"></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="submitNameChangeReqBtn">Submit Request to AQM Dean</button>
+      <p id="nameChangeFeedbackMsg" class="login-status-msg"></p>
+    </form>
+  </dialog>
+
+  <!-- 7. Submit Student Grievance Report Dialog (Faculty & HOD) -->
+  <dialog class="android-modal" id="submitStudentReportModal">
+    <form id="submitStudentReportForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="submitStudentReportModal">×</button>
+      <h2>Submit Student Grievance Report</h2>
+      <p>Forward a student problem or grievance to <strong>AQM Dean and Principal</strong>. Your profile will be attached.</p>
+
+      <div class="android-field">
+        <label for="repStudentName">Student Name or Group *</label>
+        <input type="text" id="repStudentName" class="android-input" placeholder="e.g. Rohit Patil or TE CSE Batch A" required>
+      </div>
+
+      <div class="form-row-2">
+        <div class="android-field">
+          <label for="repPrn">Student PRN (Optional)</label>
+          <input type="text" id="repPrn" class="android-input" maxlength="14" placeholder="14-digit PRN if known">
+        </div>
+        <div class="android-field">
+          <label for="repClassYear">Class &amp; Year *</label>
+          <input type="text" id="repClassYear" class="android-input" placeholder="e.g. Third Year (TE CSE)" required>
+        </div>
+      </div>
+
+      <div class="android-field">
+        <label for="repTitle">Grievance Title *</label>
+        <input type="text" id="repTitle" class="android-input" placeholder="e.g. Laboratory hardware defect reported by students" required>
+      </div>
+
+      <div class="android-field">
+        <label for="repDescription">Detailed Grievance Description *</label>
+        <textarea id="repDescription" rows="4" class="android-textarea" placeholder="Describe the issue and recommended action for Dean & Principal" required></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="saveStudentReportBtn">Submit to Dean &amp; Principal</button>
+      <p id="studentReportFeedback" class="login-status-msg"></p>
+    </form>
+  </dialog>
+
+  <!-- 8. Student Query Resolution Dialog (AQM Dean & Principal) -->
+  <dialog class="android-modal" id="resolveComplaintModal">
+    <form id="resolveComplaintForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="resolveComplaintModal">×</button>
+      <h2>Student Query Resolution</h2>
+      <p id="resolveComplaintTitle">Updating query status</p>
+      <input type="hidden" id="resolveComplaintId">
+
+      <div class="android-field">
+        <label for="resolveStatusSelect">Status *</label>
+        <select id="resolveStatusSelect" class="android-select">
+          <option value="OPEN">Open</option>
+          <option value="IN_REVIEW">In Review</option>
+          <option value="RESOLVED">Resolved</option>
+        </select>
+      </div>
+
+      <div class="android-field">
+        <label for="resolveNoteInput">Resolution Note &amp; Action Taken</label>
+        <textarea id="resolveNoteInput" rows="3" class="android-textarea" placeholder="Note the action taken by AQM Dean / Principal"></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn">Update Resolution</button>
+    </form>
+  </dialog>
+
+  <!-- 9. Faculty Student Report Action Dialog (AQM Dean & Principal) -->
+  <dialog class="android-modal" id="updateReportModal">
+    <form id="updateReportForm" class="modal-card" method="dialog">
+      <button class="modal-close-icon" type="button" data-close="updateReportModal">&times;</button>
+      <h2>Student Report Action</h2>
+      <p id="updateReportModalTitle">Updating report status</p>
+      <input type="hidden" id="updateReportId">
+
+      <div class="android-field">
+        <label for="updateReportStatusSelect">Status *</label>
+        <select id="updateReportStatusSelect" class="android-select">
+          <option value="PENDING">Pending Review</option>
+          <option value="REVIEWED">In Review</option>
+          <option value="RESOLVED">Resolved</option>
+        </select>
+      </div>
+
+      <div class="android-field">
+        <label for="updateReportActionInput">Action Taken / Remarks</label>
+        <textarea id="updateReportActionInput" rows="3" class="android-textarea" placeholder="Enter action taken by AQM Dean / Principal"></textarea>
+      </div>
+
+      <button type="submit" class="android-primary-btn" id="saveReportActionBtn">Save Action</button>
+    </form>
+  </dialog>
+
+
+  <!-- Toast Notification Bar -->
+  <div id="androidToast" class="android-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- App JavaScript Engine -->
+  <script src="js/app.js"></script>
+</body>
+</html>

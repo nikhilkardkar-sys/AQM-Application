@@ -1,0 +1,58 @@
+========================================================================
+  VVPIET SOLAPUR - ACADEMIC QUALITY MONITORING (AQM) APPLICATION
+  Department of Computer Science & Engineering
+  Project Credits:
+  Nikhil Karadkar, Gayatri Yedage, Shreya Aralimar, Sanskruti Guled, Sakshi Mense
+========================================================================
+
+QUICK START INSTRUCTIONS (FOR YOUR COMPUTER):
+------------------------------------------------------------------------
+
+1. PREREQUISITE (ONLY 1 THING NEEDED):
+   - You only need Python installed on your Windows PC.
+   - If you don't have Python, download it from https://www.python.org/downloads/
+   - CRITICAL: When installing Python, CHECK THE BOX:
+     [X] "Add python.exe to PATH"
+
+2. HOW TO RUN THE APP (1-CLICK):
+   - Double-click on:  START_APP.bat
+   - What happens automatically:
+     a) It checks and installs any missing libraries (Django, DRF, ReportLab, Pillow).
+     b) It starts the Backend server on Port 8000.
+     c) It starts the Frontend web server on Port 5500.
+     d) It automatically opens your web browser to: http://127.0.0.1:5500
+
+   - Keep both black command windows (Backend & Frontend) open while testing!
+   - To stop the application, simply close the command windows.
+
+3. DEMO LOGIN CREDENTIALS (Default Password: Campus@123):
+   ---------------------------------------------------------------------
+   * AQM Dean (Highest Authority):
+     - Login ID: dean.aqm
+     - Password:  Campus@123
+
+   * Principal (Higher Authority than HOD):
+     - Login ID: principal
+     - Password:  Campus@123
+
+   * Head Of Department (HOD CSE):
+     - Login ID: deshmukh.pr
+     - Password:  Campus@123
+
+   * Faculty Member (CSE):
+     - Login ID: katkar.md   (or kumbhar.nr, shinde.rj, patil.sm)
+     - Password:  Campus@123
+
+   * Student (Direct Query & Feedback - No Password Needed):
+     - In "Who Is Logining?", select "Student (Query & Feedback)"
+     - Enter any 14-digit PRN (e.g., 20240123456789)
+     - Select Year and Semester to submit query directly to Dean & Principal!
+
+4. HOW TO TEST ON YOUR MOBILE PHONE (SAME WI-FI):
+   - Make sure your mobile phone is connected to the same Wi-Fi as your PC.
+   - Open Command Prompt on PC, type: ipconfig
+   - Find your "IPv4 Address" (e.g. 192.168.1.15).
+   - On your phone's browser (Chrome/Safari), open:
+     http://<YOUR-PC-IP>:5500
+     (Example: http://192.168.1.15:5500)
+========================================================================
