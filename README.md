@@ -21,7 +21,7 @@ C:\Users\nikhi\Documents\AQM Application\
 │   │   ├── views.py                     # ViewSets, permissions, and business logic
 │   │   └── permissions.py               # AQM Dean & Principal hierarchical permissions
 │   ├── media\staff\                     # Uploaded official staff profile portraits
-│   ├── db.sqlite3                       # Seeded SQLite database with 19 accounts & 21 checklist items
+│   ├── db.sqlite3                       # Seeded SQLite database with CSE staff accounts & 21 checklist items
 │   ├── manage.py                        # Django management script
 │   ├── requirements.txt                 # Dependencies
 │   └── test_suite.py                    # 15-point automated integration test suite
@@ -42,7 +42,7 @@ C:\Users\nikhi\Documents\AQM Application\
 
 ##  Institutional Hierarchy & Workflow Authorities
 
-1. **AQM Dean (Highest Authority)**:
+1. **AQM Dean**:
    - Supreme authority overseeing institutional compliance.
    - **Exclusive powers**:
      - Verify and approve/reject requested faculty accounts.
@@ -75,7 +75,7 @@ C:\Users\nikhi\Documents\AQM Application\
    - **NO Login ID or Password required**.
    - Must provide:
      - **14-digit numeric PRN Number** (strictly validated).
-     - **Department** (Computer Science, ENTC, Civil, Mechanical).
+     - **Department** (Computer Science and Engineering).
      - **Year** (First Year, Second Year, Third Year, Final Year).
      - **Semester** (1 to 8).
      - Problem / Feedback category, subject, and description.
@@ -129,26 +129,19 @@ All seeded accounts use password: `Campus@123`
 
 ##  Running the Application
 
-### 1. Backend Server (Django REST API)
-```powershell
-cd "C:\Users\nikhi\Documents\AQM Application\backend"
-py -3.14 manage.py runserver 127.0.0.1:8000
-```
-- API Base: `http://127.0.0.1:8000/api/`
+### 1. Live Web Application (Recommended)
+Open **`https://vvpiet-aqm.embarko.app`** in Chrome, Safari, or any mobile/desktop browser.
+
+### 2. Local PC Launch (`START_APP.bat`)
+Double-click `START_APP.bat` in `C:\Users\nikhi\Documents\AQM Application`, or run manually:
+- Backend API: `http://127.0.0.1:8000/api/`
 - Media Base: `http://127.0.0.1:8000/media/`
 - Django Admin: `http://127.0.0.1:8000/django-admin/`
-
-### 2. Frontend Application (Android Mobile Interface)
-Open in browser or serve via lightweight local HTTP server:
-```powershell
-cd "C:\Users\nikhi\Documents\AQM Application\frontend"
-py -3.14 -m http.server 5500 --bind 127.0.0.1
-```
-Open **`http://127.0.0.1:5500`** in Google Chrome or any mobile browser. (Press `F12` -> toggle device toolbar `Ctrl+Shift+M` to view as Pixel / Galaxy Android device).
+- Frontend App: `http://127.0.0.1:5500`
 
 ### 3. Run Automated 15-Point Test Suite
 ```powershell
 cd "C:\Users\nikhi\Documents\AQM Application\backend"
-py -3.14 test_suite.py
+python test_suite.py
 ```
 Outputs `ALL 15 INTEGRATION TESTS PASSED 100%!`.
